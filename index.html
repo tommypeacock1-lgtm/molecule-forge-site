@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171a12">
+    <title>Molecule Forge — 1943</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="noise"></div>
+    <main class="game-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">MF</span>
+          <div>
+            <p>WAR OFFICE LABORATORY</p>
+            <h1>Molecule Forge</h1>
+          </div>
+        </div>
+        <div class="mission-id">
+          <span>Operation</span>
+          <strong>1943 // 7</strong>
+        </div>
+      </header>
+
+      <section class="briefing">
+        <div>
+          <p class="eyebrow">Field briefing</p>
+          <h2 id="mission-name">Synthesize water</h2>
+          <p id="mission-copy">Combine the required atoms to complete the formula.</p>
+        </div>
+        <div class="stats">
+          <div><span>Score</span><strong id="score">000</strong></div>
+          <div><span>Attempts</span><strong id="attempts">0</strong></div>
+        </div>
+      </section>
+
+      <section class="workbench">
+        <aside class="atom-tray" aria-label="Available atoms">
+          <p class="panel-label">Chemical stores</p>
+          <button class="atom" data-atom="H" data-name="Hydrogen" aria-label="Hydrogen">
+            <span>H</span><small>Hydrogen</small>
+          </button>
+          <button class="atom" data-atom="O" data-name="Oxygen" aria-label="Oxygen">
+            <span>O</span><small>Oxygen</small>
+          </button>
+          <button class="atom" data-atom="C" data-name="Carbon" aria-label="Carbon">
+            <span>C</span><small>Carbon</small>
+          </button>
+          <button class="atom" data-atom="N" data-name="Nitrogen" aria-label="Nitrogen">
+            <span>N</span><small>Nitrogen</small>
+          </button>
+        </aside>
+
+        <div class="forge">
+          <div class="forge-header">
+            <p class="panel-label">Reaction chamber</p>
+            <button id="clear-btn" class="text-button" type="button">Clear chamber</button>
+          </div>
+          <div id="chamber" class="chamber" aria-live="polite">
+            <div class="chamber-grid"></div>
+            <p id="empty-state">Place atoms here</p>
+          </div>
+          <div class="formula-row">
+            <span>Target formula</span>
+            <strong id="target">H₂O</strong>
+          </div>
+          <button id="forge-btn" class="forge-button" type="button">
+            <span>Initiate synthesis</span>
+            <kbd>Enter</kbd>
+          </button>
+        </div>
+
+        <aside class="intel">
+          <p class="panel-label">Laboratory notes</p>
+          <div class="intel-card">
+            <span id="intel-number">01</span>
+            <p id="intel-text">Water is essential for field medicine and industrial cooling.</p>
+          </div>
+          <div class="progress">
+            <span>Mission progress</span>
+            <div class="progress-track"><i id="progress-bar"></i></div>
+            <strong id="progress-text">1 / 5</strong>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <dialog id="result-dialog">
+      <div class="stamp" id="result-stamp">SUCCESS</div>
+      <p class="eyebrow">Reaction report</p>
+      <h2 id="result-title">Compound synthesized</h2>
+      <p id="result-copy"></p>
+      <button id="next-btn" type="button">Next mission</button>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
