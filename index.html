@@ -19,6 +19,10 @@
             <h1>Molecule Forge</h1>
           </div>
         </div>
+        <nav class="campaign-switch" aria-label="Choose a campaign">
+          <button class="campaign-button active" type="button" data-campaign="foundations" aria-pressed="true">Foundations</button>
+          <button class="campaign-button" type="button" data-campaign="organic" aria-pressed="false">Organic I &amp; II</button>
+        </nav>
         <div class="mission-id">
           <span>Operation</span>
           <strong>1943 // 7</strong>
@@ -62,11 +66,12 @@
           <div id="chamber" class="chamber" aria-live="polite">
             <div class="chamber-grid"></div>
             <p id="empty-state">Place atoms here</p>
+            <pre id="structure-display" class="structure-display" hidden></pre>
           </div>
           <p id="chamber-status" class="chamber-status">0 atoms assembled</p>
           <div class="formula-row">
             <div class="target-name">
-              <span>Target compound</span>
+              <span id="target-label">Target compound</span>
               <strong id="target-name">Water</strong>
             </div>
             <div class="formula-display">
@@ -74,6 +79,10 @@
               <strong id="target">H₂O</strong>
             </div>
           </div>
+          <fieldset id="name-options" class="name-options" hidden>
+            <legend>Choose the correct IUPAC name</legend>
+            <div id="name-options-list"></div>
+          </fieldset>
           <button id="forge-btn" class="forge-button" type="button">
             <span>Initiate synthesis</span>
             <kbd>Enter</kbd>

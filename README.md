@@ -3,7 +3,9 @@ A WWII-themed molecule forging game with a beginner introduction to molecular co
 
 Open `index.html` in a browser or serve the repository with any static host.
 
-The opening lessons compare formulas with compound names: water, carbon monoxide, carbon dioxide, dinitrogen monoxide, and nitrogen dioxide introduce retained names and the mono-/di- prefixes used for atom counts. Later missions revisit ammonia and methane and explain how their familiar names differ from count-based names.
+The **Foundations** campaign compares familiar compounds with formulas and introduces retained names and molecular prefixes.
+
+The **Organic I & II** campaign contains 29 structure-to-name challenges that progress from simple alkanes through branching, unsaturation, rings and arenes, alcohols, carbonyls, acids, esters, functional-group priority, and E/Z and R/S stereochemistry. Each challenge presents a condensed or explicit wedge/dash structure, four name choices, and progressively specific hints after incorrect answers.
 
 ## GitHub Pages
 
