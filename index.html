@@ -66,7 +66,12 @@
           <div id="chamber" class="chamber" aria-live="polite">
             <div class="chamber-grid"></div>
             <p id="empty-state">Place atoms here</p>
+            <canvas id="molecule-canvas" class="molecule-canvas" role="img" tabindex="0" aria-describedby="structure-display" hidden></canvas>
             <pre id="structure-display" class="structure-display" hidden></pre>
+          </div>
+          <div id="molecule-controls" class="molecule-controls" hidden>
+            <span>Drag or use arrow keys to rotate · Double/triple bonds and stereochemistry shown</span>
+            <button id="reset-view" class="text-button" type="button">Reset view</button>
           </div>
           <p id="chamber-status" class="chamber-status">0 atoms assembled</p>
           <div class="formula-row">
@@ -112,6 +117,7 @@
       <button id="next-btn" type="button">Next mission</button>
     </dialog>
 
+    <script src="molecule3d.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

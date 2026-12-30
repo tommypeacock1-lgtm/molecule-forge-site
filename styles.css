@@ -179,7 +179,30 @@ body {
   white-space: pre;
   text-align: center;
 }
+.molecule-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  touch-action: none;
+  cursor: grab;
+}
+.molecule-canvas:active { cursor: grabbing; }
+.molecule-canvas:focus-visible { outline: 3px solid var(--rust); outline-offset: -5px; }
+.molecule-canvas[hidden] { display: none; }
+.molecule-controls {
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #555846;
+  font: 700 9px/1.35 Arial, sans-serif;
+}
+.molecule-controls[hidden] { display: none; }
+.molecule-controls .text-button { flex: 0 0 auto; }
 .organic-mode .atom-tray { display: none; }
+.organic-mode #clear-btn { display: none; }
 .organic-mode .workbench { grid-template-columns: minmax(0, 1fr) 250px; }
 .organic-mode .chamber-grid,
 .organic-mode .formula-display { display: none; }
@@ -401,5 +424,7 @@ dialog button {
   .chamber { height: 220px; }
   .placed-atom { width: 62px; height: 62px; }
   .structure-display { padding: 14px 8px; font-size: 12px; }
+  .molecule-canvas { min-height: 185px; }
+  .molecule-controls { font-size: 8px; }
   #name-options-list { grid-template-columns: 1fr; }
 }

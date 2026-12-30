@@ -41,6 +41,23 @@ const organicMissions = [
   { name: "Level 29 · Expert synthesis", compound: "(2S)-2-Amino-4-hydroxybutanoic acid", formula: "C₄H₉NO₃", structure: "          NH₂\n           ▲ solid wedge (toward)\nHOOC ─── C* ─── CH₂–CH₂OH\n           ▽ dashed wedge (away): H\n\nAt C2: priorities NH₂ > COOH > CH₂CH₂OH > H.", options: ["(2R)-2-amino-4-hydroxybutanoic acid", "(2S)-2-amino-4-hydroxybutanoic acid", "(2S)-4-amino-2-hydroxybutanoic acid", "2-amino-4-hydroxybutan-1-ol"], answer: "(2S)-2-amino-4-hydroxybutanoic acid", hints: ["The longest chain includes the carboxyl carbon; choose its suffix by functional-group priority.", "Carboxylic acid is the suffix; amino (C2) and hydroxy (C4) are alphabetical prefixes. Use the wedge/dash and listed CIP priorities for 2S."], lesson: "Final challenge: identify the acid suffix, number both prefixes from the carboxyl carbon, alphabetize amino before hydroxy, and use the explicit wedge/dash plus CIP order to assign (2S).", tier: "Expert" }
 ];
 
+const organicSmiles = [
+  "CC", "CCC", "CCCC", "CC(C)C", "CC(C)CC", "CC(C)(C)C",
+  "CC(C)C(CC)CCC", "CCC(C)C(C)CC", "C=CCC", "CC=CC",
+  "C=CC(C)C", "CC=C(C)CC", "CC#CCC", "CC(C)C#CCC",
+  "C1CCCCC1", "CC1CCCCC1", "Cc1cc(C)ccc1", "CC(O)CC",
+  "CCCC=O", "CC(=O)CCC", "CCCC(=O)O", "CCC(=O)OC",
+  "CC(O)CC(=O)O", "O=C(O)C(N)CCO", "C/C=C/C", "CC(O)CC",
+  "CCC(N)C(=O)O", "O=C(O)C(O)C(=O)C", "O=C(O)C(N)CCO"
+];
+organicMissions.forEach((mission, index) => {
+  mission.smiles = organicSmiles[index];
+});
+organicMissions[24].stereo = { doubleBond: [1, 2], config: "E" };
+organicMissions[25].stereo = { atom: 1, config: "R", priorities: [2, 3, 0, "H"], solid: 2 };
+organicMissions[26].stereo = { atom: 2, config: "S", priorities: [3, 4, 1, "H"], solid: 3 };
+organicMissions[28].stereo = { atom: 3, config: "S", priorities: [4, 1, 5, "H"], solid: 4 };
+
 let activeCampaign = "foundations";
 let missions = foundationMissions;
 let missionIndex = 0;
@@ -73,9 +90,11 @@ function renderMission() {
   document.querySelector("#intel-text").textContent = mission.lesson;
   document.querySelector("#progress-text").textContent = `${missionIndex + 1} / ${missions.length}`;
   document.querySelector("#progress-bar").style.width = `${((missionIndex + 1) / missions.length) * 100}%`;
+  document.querySelector("#molecule-canvas").hidden = !organic;
   structureDisplay.hidden = !organic;
   structureDisplay.textContent = organic ? mission.structure : "";
   nameOptions.hidden = !organic;
+  document.querySelector("#molecule-controls").hidden = !organic;
   nameOptionsList.replaceChildren();
   if (organic) {
     mission.options.forEach((option, index) => {
@@ -91,6 +110,7 @@ function renderMission() {
       label.append(input, text);
       nameOptionsList.append(label);
     });
+    window.moleculeViewer.render(mission.smiles, mission.stereo, mission.structure);
     document.querySelector("#forge-btn span").textContent = "Check nomenclature";
   } else {
     document.querySelector("#forge-btn span").textContent = "Initiate synthesis";
