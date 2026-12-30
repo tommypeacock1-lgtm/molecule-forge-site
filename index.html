@@ -63,9 +63,16 @@
             <div class="chamber-grid"></div>
             <p id="empty-state">Place atoms here</p>
           </div>
+          <p id="chamber-status" class="chamber-status">0 atoms assembled</p>
           <div class="formula-row">
-            <span>Target formula</span>
-            <strong id="target">H₂O</strong>
+            <div class="target-name">
+              <span>Target compound</span>
+              <strong id="target-name">Water</strong>
+            </div>
+            <div class="formula-display">
+              <span>Formula</span>
+              <strong id="target">H₂O</strong>
+            </div>
           </div>
           <button id="forge-btn" class="forge-button" type="button">
             <span>Initiate synthesis</span>
@@ -74,15 +81,15 @@
         </div>
 
         <aside class="intel">
-          <p class="panel-label">Laboratory notes</p>
+          <p class="panel-label">Nomenclature notes</p>
           <div class="intel-card">
             <span id="intel-number">01</span>
-            <p id="intel-text">Water is essential for field medicine and industrial cooling.</p>
+            <p id="intel-text">Water is a retained name. A prefix name is dihydrogen monoxide: di- means two H atoms and mono- means one O.</p>
           </div>
           <div class="progress">
             <span>Mission progress</span>
             <div class="progress-track"><i id="progress-bar"></i></div>
-            <strong id="progress-text">1 / 5</strong>
+            <strong id="progress-text">1 / 8</strong>
           </div>
         </aside>
       </section>

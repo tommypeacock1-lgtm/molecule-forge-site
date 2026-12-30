@@ -156,11 +156,21 @@ body {
   background-size: 24px 24px;
 }
 #empty-state { position: relative; font-style: italic; color: #777966; }
+.chamber-status {
+  height: 28px;
+  margin: 7px 0 0;
+  color: #555846;
+  font: 700 9px Arial, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+}
 .placed-atom {
   position: relative;
   z-index: 2;
   width: 76px;
   height: 76px;
+  padding: 0;
   border: 2px solid var(--ink);
   border-radius: 50%;
   display: grid;
@@ -168,19 +178,27 @@ body {
   background: #b9b08c;
   box-shadow: 4px 4px 0 rgba(23, 26, 18, 0.14);
   font: 700 34px Arial, sans-serif;
+  color: var(--ink);
+  cursor: pointer;
   animation: atom-in 180ms ease-out;
 }
 @keyframes atom-in { from { transform: scale(0.5) rotate(-12deg); } }
 
 .formula-row {
-  height: 58px;
+  min-height: 58px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   border-bottom: 1px solid var(--ink);
+  padding: 8px 0;
 }
+.formula-row > div { display: grid; gap: 4px; min-width: 0; }
+.formula-row .target-name { flex: 1; }
+.formula-row .formula-display { text-align: right; }
 .formula-row span { font: 700 10px Arial, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; }
-.formula-row strong { font-size: 25px; }
+.formula-row strong { font-size: 18px; line-height: 1.15; }
+.formula-row .formula-display strong { font-size: 25px; }
 .forge-button {
   width: 100%;
   height: 62px;
@@ -200,6 +218,15 @@ body {
 }
 .forge-button:hover { background: var(--olive-dark); }
 .forge-button:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.atom:focus-visible,
+.placed-atom:focus-visible,
+.text-button:focus-visible,
+.forge-button:focus-visible,
+dialog button:focus-visible {
+  outline: 3px solid #efeada;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--ink);
+}
 .forge-button kbd {
   border: 1px solid rgba(255,255,255,.5);
   padding: 5px 7px;
@@ -271,7 +298,12 @@ dialog button {
   .briefing { align-items: flex-end; }
   .stats { gap: 16px; }
   .workbench { grid-template-columns: 130px 1fr; }
-  .intel { display: none; }
+  .intel {
+    display: block;
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 1px solid var(--ink);
+  }
   .atom-tray { padding: 14px; }
   .atom { padding: 6px; height: 74px; }
   .atom span { width: 42px; height: 42px; }
@@ -287,6 +319,7 @@ dialog button {
   .briefing h2 { font-size: 27px; }
   .stats { display: none; }
   .workbench { grid-template-columns: 1fr; }
+  .intel { grid-column: auto; padding: 14px 16px; }
   .atom-tray {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
